@@ -1,0 +1,25 @@
+<div class="dashboard space-y-6">
+  <!-- Page heading -->
+  <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Financial Anomalies</h1>
+      <p class="mt-1 text-sm text-slate-500">
+        Supervision et qualification des anomalies financières
+      </p>
+    </div>
+
+    <p-button label="Exporter" icon="pi pi-download" severity="primary" size="small" />
+  </section>
+
+  <!-- KPI -->
+  <app-anomaly-kpis />
+
+  <!-- Filters -->
+  <app-anomaly-filters />
+
+  <!-- Anomalies list -->
+  <app-anomaly-list />
+
+  <!-- Selected anomaly -->
+  <app-anomaly-detail />
+</div>

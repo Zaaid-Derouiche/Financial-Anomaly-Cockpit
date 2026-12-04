@@ -1,0 +1,44 @@
+<section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+    <div>
+      <h2 class="text-base font-semibold text-slate-900">Filtres et recherche</h2>
+      <p class="text-xs text-slate-400 mt-1">Affiner les anomalies affichées</p>
+    </div>
+
+    <p-button
+      label="Réinitialiser"
+      icon="pi pi-refresh"
+      severity="secondary"
+      variant="text"
+      size="small"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+    <input pInputText placeholder="Facture ou fournisseur..." class="w-full" />
+
+    <p-select
+      [options]="severities"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Toutes les gravités"
+      styleClass="w-full"
+    />
+
+    <p-select
+      [options]="categories"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Toutes les catégories"
+      styleClass="w-full"
+    />
+
+    <p-select
+      [options]="statuses"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Tous les statuts"
+      styleClass="w-full"
+    />
+  </div>
+</section>

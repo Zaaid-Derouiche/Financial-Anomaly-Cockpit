@@ -1,0 +1,116 @@
+<section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+  <!-- Header -->
+  <div
+    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-5 border-b border-slate-100"
+  >
+    <div class="flex items-center gap-3">
+      <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-sky-50 text-sky-600">
+        <i class="pi pi-list text-lg"></i>
+      </div>
+
+      <div>
+        <h2 class="text-base font-semibold text-slate-900">Liste des anomalies</h2>
+        <p class="text-sm text-slate-500 mt-0.5">
+          Consultation et qualification des anomalies détectées
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span
+        class="inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold"
+      >
+        {{ anomalies.length }}
+      </span>
+      <span class="text-sm text-slate-500"> anomalies détectées </span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-x-auto">
+    <p-table
+      [value]="anomalies"
+      dataKey="id"
+      [paginator]="true"
+      [rows]="5"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      [tableStyle]="{ 'min-width': '60rem' }"
+      styleClass="w-full"
+    >
+      <ng-template #header>
+        <tr class="bg-slate-50">
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Référence
+          </th>
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Fournisseur
+          </th>
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Entité
+          </th>
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Catégorie
+          </th>
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Gravité
+          </th>
+          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Statut
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-anomaly>
+        <tr class="border-b border-slate-100 hover:bg-sky-50/40 transition-colors">
+          <td class="px-6 py-4 whitespace-nowrap">
+            <span class="text-sm font-semibold text-sky-700">
+              {{ anomaly.reference }}
+            </span>
+          </td>
+
+          <td class="px-6 py-4">
+            <span class="text-sm font-medium text-slate-800">
+              {{ anomaly.supplier }}
+            </span>
+          </td>
+
+          <td class="px-6 py-4">
+            <span class="text-sm text-slate-600">
+              {{ anomaly.entity }}
+            </span>
+          </td>
+
+          <td class="px-6 py-4">
+            <span
+              class="inline-flex px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium"
+            >
+              {{ anomaly.category }}
+            </span>
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <p-tag [value]="anomaly.severity" [severity]="anomaly.severityColor" />
+          </td>
+
+          <td class="px-6 py-4 whitespace-nowrap">
+            <p-tag [value]="anomaly.status" [severity]="anomaly.statusColor" />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6" class="px-6 py-12 text-center">
+            <div class="flex flex-col items-center gap-2">
+              <i class="pi pi-inbox text-3xl text-slate-300"></i>
+              <p class="text-sm font-medium text-slate-600">Aucune anomalie trouvée</p>
+              <p class="text-xs text-slate-400">
+                Les anomalies apparaîtront ici lorsqu'elles seront détectées.
+              </p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</section>
