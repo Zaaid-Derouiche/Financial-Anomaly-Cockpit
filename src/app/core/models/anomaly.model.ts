@@ -38,7 +38,7 @@ export const CATEGORIES: AnomalyCategory[] = [
   'Devise',
 ];
 
-export interface AnomalyFilters {
+export interface AnomalyFilterCriteria {
   search: string;
   severity: AnomalySeverity | null;
   category: AnomalyCategory | null;

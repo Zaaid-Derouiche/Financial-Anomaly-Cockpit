@@ -1,12 +1,7 @@
-<div class="min-h-screen bg-gray-100 flex">
-  <!-- Sidebar -->
-  <app-sidebar />
+<div class="flex min-h-screen bg-slate-50">
+  <app-sidebar class="sticky top-0 hidden h-screen shrink-0 self-start lg:block" />
 
-  <!-- Main content -->
-  <main class="flex-1 min-w-0 flex flex-col">
-    <!-- Dashboard -->
-    <section class="flex-1 p-6">
-      <app-anomaly-dashboard />
-    </section>
+  <main class="min-w-0 flex-1">
+    <app-anomaly-dashboard />
   </main>
 </div>

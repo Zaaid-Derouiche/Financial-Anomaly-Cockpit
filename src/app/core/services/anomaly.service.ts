@@ -3,14 +3,14 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   Anomaly,
   AnomalyDataset,
-  AnomalyFilters,
+  AnomalyFilterCriteria,
   AnomalyStatus,
   CurrencyAmount,
 } from '../models/anomaly.model';
 
 const DATA_URL = 'data/02_Dataset_Anomalies.json';
 
-const EMPTY_FILTERS: AnomalyFilters = {
+const EMPTY_FILTERS: AnomalyFilterCriteria = {
   search: '',
   severity: null,
   category: null,
@@ -31,7 +31,7 @@ export class AnomalyService {
 
   // ---- État ----
   private readonly _anomalies = signal<Anomaly[]>([]);
-  private readonly _filters = signal<AnomalyFilters>({ ...EMPTY_FILTERS });
+  private readonly _filters = signal<AnomalyFilterCriteria>({ ...EMPTY_FILTERS });
   private readonly _selectedId = signal<string | null>(null);
   private readonly _loading = signal(true);
   private readonly _error = signal<string | null>(null);
@@ -103,7 +103,7 @@ export class AnomalyService {
     });
   }
 
-  patchFilters(patch: Partial<AnomalyFilters>): void {
+  patchFilters(patch: Partial<AnomalyFilterCriteria>): void {
     this._filters.update((current) => ({ ...current, ...patch }));
   }
 

@@ -1,51 +1,51 @@
-import { Component } from '@angular/core';
-
+import { Component, effect, inject, signal } from '@angular/core';
 import { TableModule } from 'primeng/table';
-import { TagModule } from 'primeng/tag';
 
+import { Anomaly, AnomalySeverity, AnomalyStatus } from '../../../../core/models/anomaly.model';
+import { AnomalyService } from '../../../../core/services/anomaly.service';
+import { BadgeStyle, SEVERITY_STYLES, STATUS_STYLES } from '../../../../core/utils/anomaly-styles';
 @Component({
   selector: 'app-anomaly-list',
   standalone: true,
-  imports: [TableModule, TagModule],
+  imports: [TableModule],
   templateUrl: './anomaly-list.html',
-  styleUrl: './anomaly-list.css',
 })
 export class AnomalyList {
-  anomalies = [
-    {
-      id: 1,
-      reference: 'FAC-FR-260041',
-      supplier: 'Atlas Fournitures',
-      entity: 'FLOWS France SAS',
-      category: 'TVA',
-      severity: 'Critique',
-      severityColor: 'danger' as const,
-      status: 'Ouverte',
-      statusColor: 'warn' as const,
-    },
-    {
-      id: 2,
-      reference: 'INV-MA-260018',
-      supplier: 'Maghreb Services',
-      entity: 'FLOWS Maroc SARL',
-      category: 'Référentiel',
-      severity: 'Élevée',
-      severityColor: 'warn' as const,
-      status: 'En cours',
-      statusColor: 'info' as const,
-    },
-    {
-      id: 3,
-      reference: 'FAC-FR-260042',
-      supplier: 'Bureau Central',
-      entity: 'FLOWS France SAS',
-      category: 'Complétude',
-      severity: 'Moyenne',
-      severityColor: 'secondary' as const,
-      status: 'Résolue',
-      statusColor: 'success' as const,
-    },
-  ];
+  private readonly service = inject(AnomalyService);
 
-  selectedAnomaly: any = null;
+  readonly anomalies = this.service.filteredAnomalies;
+  readonly total = this.service.anomalies;
+  readonly selected = this.service.selectedAnomaly;
+  readonly loading = this.service.loading;
+  readonly error = this.service.error;
+
+  /** Index du premier élément affiché : on le remet à 0 quand les filtres changent. */
+  readonly first = signal(0);
+
+  constructor() {
+    effect(() => {
+      this.service.filters();
+      this.first.set(0);
+    });
+  }
+
+  onSelect(anomaly: Anomaly | null | undefined): void {
+    this.service.select(anomaly?.anomaly_id ?? null);
+  }
+
+  severityStyle(s: AnomalySeverity): BadgeStyle {
+    return SEVERITY_STYLES[s];
+  }
+
+  statusStyle(s: AnomalyStatus): BadgeStyle {
+    return STATUS_STYLES[s];
+  }
+
+  formatAmount(amount: number, currency: string): string {
+    return new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  }
 }

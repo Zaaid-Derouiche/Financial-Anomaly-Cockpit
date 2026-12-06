@@ -1,116 +1,146 @@
-<section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-  <!-- Header -->
-  <div
-    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-6 py-5 border-b border-slate-100"
-  >
-    <div class="flex items-center gap-3">
-      <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-sky-50 text-sky-600">
-        <i class="pi pi-list text-lg"></i>
-      </div>
-
-      <div>
-        <h2 class="text-base font-semibold text-slate-900">Liste des anomalies</h2>
-        <p class="text-sm text-slate-500 mt-0.5">
-          Consultation et qualification des anomalies détectées
-        </p>
-      </div>
+<section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <!-- En-tête -->
+  <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+    <div>
+      <h2 class="text-base font-semibold text-slate-900">Anomalies</h2>
+      <p class="mt-0.5 text-xs text-slate-500">Cliquez sur une ligne pour consulter le détail</p>
     </div>
-
-    <div class="flex items-center gap-2">
-      <span
-        class="inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-lg bg-sky-50 text-sky-700 text-xs font-semibold"
-      >
-        {{ anomalies.length }}
-      </span>
-      <span class="text-sm text-slate-500"> anomalies détectées </span>
-    </div>
-  </div>
-
-  <!-- Table -->
-  <div class="overflow-x-auto">
-    <p-table
-      [value]="anomalies"
-      dataKey="id"
-      [paginator]="true"
-      [rows]="5"
-      [rowsPerPageOptions]="[5, 10, 20]"
-      [tableStyle]="{ 'min-width': '60rem' }"
-      styleClass="w-full"
+    <span
+      class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-600"
     >
-      <ng-template #header>
-        <tr class="bg-slate-50">
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Référence
-          </th>
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Fournisseur
-          </th>
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Entité
-          </th>
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Catégorie
-          </th>
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Gravité
-          </th>
-          <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Statut
-          </th>
-        </tr>
-      </ng-template>
+      {{ anomalies().length }} / {{ total().length }}
+    </span>
+  </header>
 
-      <ng-template #body let-anomaly>
-        <tr class="border-b border-slate-100 hover:bg-sky-50/40 transition-colors">
-          <td class="px-6 py-4 whitespace-nowrap">
-            <span class="text-sm font-semibold text-sky-700">
-              {{ anomaly.reference }}
-            </span>
-          </td>
+  @if (error()) {
+    <div class="flex items-center gap-2 bg-red-50 px-5 py-3 text-sm text-red-700" role="alert">
+      <i class="pi pi-exclamation-circle"></i>
+      {{ error() }}
+    </div>
+  }
 
-          <td class="px-6 py-4">
-            <span class="text-sm font-medium text-slate-800">
-              {{ anomaly.supplier }}
-            </span>
-          </td>
+  <p-table
+    [value]="anomalies()"
+    dataKey="anomaly_id"
+    selectionMode="single"
+    [metaKeySelection]="false"
+    [selection]="selected()"
+    (selectionChange)="onSelect($event)"
+    [rowHover]="true"
+    [loading]="loading()"
+    [paginator]="anomalies().length > 5"
+    [rows]="5"
+    [first]="first()"
+    (onPage)="first.set($event.first)"
+    [tableStyle]="{ 'min-width': '52rem' }"
+  >
+    <ng-template #header>
+      <tr>
+        <th
+          pSortableColumn="invoice_ref"
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Facture <p-sortIcon field="invoice_ref" />
+        </th>
+        <th
+          pSortableColumn="supplier"
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Fournisseur <p-sortIcon field="supplier" />
+        </th>
+        <th
+          pSortableColumn="legal_entity"
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Entité <p-sortIcon field="legal_entity" />
+        </th>
+        <th
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Catégorie
+        </th>
+        <th
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Gravité
+        </th>
+        <th
+          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Statut
+        </th>
+        <th
+          class="!bg-slate-50 !px-5 !py-3 text-right text-xs font-semibold uppercase tracking-wide !text-slate-500"
+        >
+          Montant HT
+        </th>
+      </tr>
+    </ng-template>
 
-          <td class="px-6 py-4">
-            <span class="text-sm text-slate-600">
-              {{ anomaly.entity }}
-            </span>
-          </td>
+    <ng-template #body let-a>
+      <tr
+        [pSelectableRow]="a"
+        class="cursor-pointer border-b border-slate-100 transition-colors"
+        [class.!bg-sky-50]="selected()?.anomaly_id === a.anomaly_id"
+      >
+        <td class="!px-5 !py-3.5 whitespace-nowrap">
+          <span class="text-sm font-semibold text-slate-900">{{ a.invoice_ref }}</span>
+        </td>
 
-          <td class="px-6 py-4">
-            <span
-              class="inline-flex px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium"
-            >
-              {{ anomaly.category }}
-            </span>
-          </td>
+        <td class="!px-5 !py-3.5 text-sm text-slate-700">{{ a.supplier }}</td>
 
-          <td class="px-6 py-4 whitespace-nowrap">
-            <p-tag [value]="anomaly.severity" [severity]="anomaly.severityColor" />
-          </td>
+        <td class="!px-5 !py-3.5 text-sm text-slate-500">{{ a.legal_entity }}</td>
 
-          <td class="px-6 py-4 whitespace-nowrap">
-            <p-tag [value]="anomaly.status" [severity]="anomaly.statusColor" />
-          </td>
-        </tr>
-      </ng-template>
+        <td class="!px-5 !py-3.5">
+          <span
+            class="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
+          >
+            {{ a.category }}
+          </span>
+        </td>
 
-      <ng-template #emptymessage>
-        <tr>
-          <td colspan="6" class="px-6 py-12 text-center">
-            <div class="flex flex-col items-center gap-2">
-              <i class="pi pi-inbox text-3xl text-slate-300"></i>
-              <p class="text-sm font-medium text-slate-600">Aucune anomalie trouvée</p>
-              <p class="text-xs text-slate-400">
-                Les anomalies apparaîtront ici lorsqu'elles seront détectées.
-              </p>
-            </div>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  </div>
+        <td class="!px-5 !py-3.5 whitespace-nowrap">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
+            [class]="severityStyle(a.severity).pill"
+          >
+            <span class="h-1.5 w-1.5 rounded-full" [class]="severityStyle(a.severity).dot"></span>
+            {{ a.severity }}
+          </span>
+        </td>
+
+        <td class="!px-5 !py-3.5 whitespace-nowrap">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
+            [class]="statusStyle(a.status).pill"
+          >
+            <span class="h-1.5 w-1.5 rounded-full" [class]="statusStyle(a.status).dot"></span>
+            {{ a.status }}
+          </span>
+        </td>
+
+        <td
+          class="!px-5 !py-3.5 text-right text-sm font-medium tabular-nums whitespace-nowrap text-slate-900"
+        >
+          {{ formatAmount(a.amount_ht, a.currency) }}
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="7" class="px-6 py-14 text-center">
+          <div class="flex flex-col items-center gap-2">
+            <i class="pi pi-search text-3xl text-slate-300"></i>
+            <p class="text-sm font-medium text-slate-600">
+              Aucune anomalie ne correspond aux filtres
+            </p>
+            <p class="text-xs text-slate-400">
+              Modifiez la recherche ou réinitialisez les filtres.
+            </p>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 </section>

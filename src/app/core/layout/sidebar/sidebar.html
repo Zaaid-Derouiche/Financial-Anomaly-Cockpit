@@ -1,89 +1,82 @@
-<aside class="w-64 min-h-screen bg-[#f5f5f5] border-r border-gray-200 flex flex-col px-4 py-5">
+<aside class="flex h-full w-64 flex-col border-r border-slate-800 bg-slate-900 px-4 py-5">
   <!-- Logo -->
-  <div class="flex items-center justify-between px-2 pb-5 border-b border-gray-200">
-    <div class="flex items-center gap-3">
-      <div
-        class="w-9 h-9 bg-sky-500 rounded-lg flex items-center justify-center text-white font-bold"
-      >
-        F
-      </div>
-      <span class="text-lg font-semibold text-gray-900">FLOWS</span>
+  <div class="flex items-center gap-3 border-b border-slate-800 px-2 pb-5">
+    <div
+      class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 font-bold text-white shadow-lg shadow-sky-900/40"
+    >
+      F
     </div>
-    <i class="pi pi-ellipsis-h text-gray-500"></i>
-  </div>
-
-  <!-- Search -->
-  <div class="mt-5 mb-7 relative">
-    <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-    <input
-      type="text"
-      placeholder="Search..."
-      class="w-full pl-9 pr-3 py-2.5 text-sm bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-sky-500"
-    />
+    <div class="leading-tight">
+      <p class="text-base font-semibold tracking-tight text-white">FLOWS</p>
+      <p class="text-[11px] text-slate-400">Cockpit financier</p>
+    </div>
   </div>
 
   <!-- Navigation -->
-  <nav class="flex-1 space-y-7">
+  <nav class="mt-6 flex-1 space-y-7 overflow-y-auto" aria-label="Navigation principale">
     <div>
-      <p class="text-xs font-medium text-gray-400 uppercase mb-3 px-2">Main Menu</p>
-
-      <div class="space-y-1">
-        <a
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white text-gray-900 shadow-sm font-medium cursor-pointer"
-        >
-          <i class="pi pi-th-large text-sm"></i>
-          <span class="text-sm">Dashboard</span>
-        </a>
-
-        <a
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-colors cursor-pointer"
-        >
-          <i class="pi pi-exclamation-circle text-sm"></i>
-          <span class="text-sm">Anomalies</span>
-        </a>
-
-        <a
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-colors cursor-pointer"
-        >
-          <i class="pi pi-chart-bar text-sm"></i>
-          <span class="text-sm">Reports & Analytics</span>
-        </a>
-      </div>
+      <p class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        Menu principal
+      </p>
+      <ul class="space-y-1">
+        @for (item of mainMenu; track item.label) {
+          <li>
+            @if (item.active) {
+              <a
+                aria-current="page"
+                class="relative flex items-center gap-3 rounded-lg bg-white/10 px-3 py-2.5 text-sm font-medium text-white"
+              >
+                <span class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-sky-400"></span>
+                <i class="pi text-sm text-sky-400" [class]="item.icon"></i>
+                {{ item.label }}
+              </a>
+            } @else {
+              <button
+                type="button"
+                disabled
+                class="flex w-full cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-500"
+              >
+                <i class="pi text-sm" [class]="item.icon"></i>
+                {{ item.label }}
+              </button>
+            }
+          </li>
+        }
+      </ul>
     </div>
 
     <div>
-      <p class="text-xs font-medium text-gray-400 uppercase mb-3 px-2">Settings</p>
-
-      <div class="space-y-1">
-        <a
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-colors cursor-pointer"
-        >
-          <i class="pi pi-cog text-sm"></i>
-          <span class="text-sm">Settings</span>
-        </a>
-
-        <a
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-white hover:text-gray-900 transition-colors cursor-pointer"
-        >
-          <i class="pi pi-question-circle text-sm"></i>
-          <span class="text-sm">Help Center</span>
-        </a>
-      </div>
+      <p class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        Configuration
+      </p>
+      <ul class="space-y-1">
+        @for (item of secondaryMenu; track item.label) {
+          <li>
+            <button
+              type="button"
+              disabled
+              class="flex w-full cursor-not-allowed items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-500"
+            >
+              <i class="pi text-sm" [class]="item.icon"></i>
+              {{ item.label }}
+            </button>
+          </li>
+        }
+      </ul>
     </div>
   </nav>
 
-  <!-- User profile -->
-  <div class="border-t border-gray-200 pt-4 mt-5">
+  <!-- Profil -->
+  <div class="mt-5 border-t border-slate-800 pt-4">
     <div class="flex items-center gap-3 px-2">
       <div
-        class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-semibold"
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-sky-500/15 text-sm font-semibold text-sky-300 ring-1 ring-sky-500/30"
       >
-        Z
+        A
       </div>
-
       <div class="min-w-0">
-        <p class="text-sm font-semibold text-gray-800">Administrator</p>
-        <p class="text-xs text-gray-500">Financial Cockpit</p>
+        <p class="truncate text-sm font-medium text-slate-100">Administrateur</p>
+        <p class="truncate text-xs text-slate-500">Cockpit financier</p>
       </div>
     </div>
   </div>

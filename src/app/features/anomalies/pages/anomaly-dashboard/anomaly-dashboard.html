@@ -12,8 +12,10 @@
   <app-anomaly-filters class="block" />
 
   <!-- Liste + détail -->
-  <section class="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-start">
+  <section class="grid grid-cols-1 gap-4 lg:items-start">
     <app-anomaly-list class="block lg:col-span-2" />
-    <app-anomaly-detail class="block lg:sticky lg:top-4" />
   </section>
+
+  <!-- Popup : ne prend aucune place dans la page -->
+  <app-anomaly-detail />
 </div>
