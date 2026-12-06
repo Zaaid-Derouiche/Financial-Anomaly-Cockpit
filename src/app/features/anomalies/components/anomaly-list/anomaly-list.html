@@ -1,12 +1,14 @@
-<section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+<section class="overflow-hidden rounded-xl border border-purple-100 bg-white shadow-sm">
   <!-- En-tête -->
-  <header class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+  <header
+    class="flex items-center justify-between border-b border-purple-100 bg-gradient-to-r from-purple-50/70 via-white to-rose-50/40 px-5 py-4"
+  >
     <div>
       <h2 class="text-base font-semibold text-slate-900">Anomalies</h2>
       <p class="mt-0.5 text-xs text-slate-500">Cliquez sur une ligne pour consulter le détail</p>
     </div>
     <span
-      class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-600"
+      class="rounded-full border border-purple-100 bg-purple-50 px-2.5 py-1 text-xs font-semibold tabular-nums text-purple-700"
     >
       {{ anomalies().length }} / {{ total().length }}
     </span>
@@ -38,39 +40,39 @@
       <tr>
         <th
           pSortableColumn="invoice_ref"
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Facture <p-sortIcon field="invoice_ref" />
         </th>
         <th
           pSortableColumn="supplier"
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Fournisseur <p-sortIcon field="supplier" />
         </th>
         <th
           pSortableColumn="legal_entity"
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Entité <p-sortIcon field="legal_entity" />
         </th>
         <th
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Catégorie
         </th>
         <th
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Gravité
         </th>
         <th
-          class="!bg-slate-50 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Statut
         </th>
         <th
-          class="!bg-slate-50 !px-5 !py-3 text-right text-xs font-semibold uppercase tracking-wide !text-slate-500"
+          class="!bg-purple-50/70 !px-5 !py-3 text-right text-xs font-semibold uppercase tracking-wide !text-purple-800"
         >
           Montant HT
         </th>
@@ -80,8 +82,8 @@
     <ng-template #body let-a>
       <tr
         [pSelectableRow]="a"
-        class="cursor-pointer border-b border-slate-100 transition-colors"
-        [class.!bg-sky-50]="selected()?.anomaly_id === a.anomaly_id"
+        class="cursor-pointer border-b border-purple-50 transition-colors duration-200 hover:!bg-purple-50/60"
+        [class.!bg-purple-50]="selected()?.anomaly_id === a.anomaly_id"
       >
         <td class="!px-5 !py-3.5 whitespace-nowrap">
           <span class="text-sm font-semibold text-slate-900">{{ a.invoice_ref }}</span>
@@ -93,7 +95,7 @@
 
         <td class="!px-5 !py-3.5">
           <span
-            class="inline-flex rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
+            class="inline-flex rounded-md border border-purple-100 bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700"
           >
             {{ a.category }}
           </span>
@@ -120,7 +122,7 @@
         </td>
 
         <td
-          class="!px-5 !py-3.5 text-right text-sm font-medium tabular-nums whitespace-nowrap text-slate-900"
+          class="!px-5 !py-3.5 text-right text-sm font-semibold tabular-nums whitespace-nowrap text-slate-900"
         >
           {{ formatAmount(a.amount_ht, a.currency) }}
         </td>
@@ -131,8 +133,8 @@
       <tr>
         <td colspan="7" class="px-6 py-14 text-center">
           <div class="flex flex-col items-center gap-2">
-            <i class="pi pi-search text-3xl text-slate-300"></i>
-            <p class="text-sm font-medium text-slate-600">
+            <i class="pi pi-search text-3xl text-purple-300"></i>
+            <p class="text-sm font-medium text-slate-700">
               Aucune anomalie ne correspond aux filtres
             </p>
             <p class="text-xs text-slate-400">

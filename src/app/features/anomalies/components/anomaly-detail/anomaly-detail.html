@@ -11,17 +11,19 @@
 >
   <ng-template #header>
     @if (anomaly(); as a) {
-      <div>
-        <p class="text-xs font-medium uppercase tracking-wide text-slate-400">
+      <div
+        class="w-full rounded-xl bg-gradient-to-r from-[#7B2CBF] via-[#D90479] to-[#F94144] px-5 py-4"
+      >
+        <p class="text-xs font-medium uppercase tracking-wide text-white/75">
           {{ a.anomaly_id }}
         </p>
-        <h2 class="text-lg font-semibold text-slate-900">{{ a.invoice_ref }}</h2>
+        <h2 class="mt-1 text-lg font-semibold text-white">{{ a.invoice_ref }}</h2>
       </div>
     }
   </ng-template>
 
   @if (anomaly(); as a) {
-    <div class="space-y-5 px-6 pb-2 pt-1">
+    <div class="space-y-5 px-6 pb-3 pt-3">
       <!-- Badges -->
       <div class="flex flex-wrap items-center gap-2">
         <span
@@ -38,45 +40,55 @@
           <span class="h-1.5 w-1.5 rounded-full" [class]="statusStyle(a.status).dot"></span>
           {{ a.status }}
         </span>
-        <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+        <span
+          class="rounded-md border border-purple-100 bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700"
+        >
           {{ a.category }}
         </span>
       </div>
 
       <!-- Montant -->
-      <div class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-        <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Montant HT</p>
-        <p class="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-900">
+      <div
+        class="overflow-hidden rounded-xl bg-gradient-to-r from-[#7B2CBF] via-[#D90479] to-[#F94144] px-5 py-4 shadow-sm"
+      >
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/75">Montant HT</p>
+        <p class="mt-1 text-3xl font-bold tabular-nums tracking-tight text-white">
           {{ formatAmount(a.amount_ht, a.currency) }}
         </p>
       </div>
 
       <!-- Description -->
       <div>
-        <h3 class="text-xs font-medium uppercase tracking-wide text-slate-500">Description</h3>
-        <p class="mt-1 text-sm leading-relaxed text-slate-700">{{ a.description }}</p>
+        <h3 class="text-xs font-semibold uppercase tracking-wide text-purple-700">Description</h3>
+        <p
+          class="mt-2 rounded-lg border border-purple-100 bg-purple-50/40 p-3 text-sm leading-relaxed text-slate-700"
+        >
+          {{ a.description }}
+        </p>
       </div>
 
       <!-- Informations -->
-      <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-100 pt-4 text-sm">
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-purple-100 pt-4 text-sm">
         <div>
-          <dt class="text-xs text-slate-500">Fournisseur</dt>
-          <dd class="mt-0.5 font-medium text-slate-900">{{ a.supplier }}</dd>
+          <dt class="text-xs font-medium text-slate-500">Fournisseur</dt>
+          <dd class="mt-1 font-semibold text-slate-900">{{ a.supplier }}</dd>
         </div>
         <div>
-          <dt class="text-xs text-slate-500">Entité</dt>
-          <dd class="mt-0.5 font-medium text-slate-900">{{ a.legal_entity }}</dd>
+          <dt class="text-xs font-medium text-slate-500">Entité</dt>
+          <dd class="mt-1 font-semibold text-slate-900">{{ a.legal_entity }}</dd>
         </div>
         <div>
-          <dt class="text-xs text-slate-500">Date de facture</dt>
-          <dd class="mt-0.5 font-medium tabular-nums text-slate-900">
+          <dt class="text-xs font-medium text-slate-500">Date de facture</dt>
+          <dd class="mt-1 font-semibold tabular-nums text-slate-900">
             {{ a.invoice_date | date: 'dd/MM/yyyy' }}
           </dd>
         </div>
         <div>
-          <dt class="text-xs text-slate-500">Code règle</dt>
-          <dd class="mt-0.5">
-            <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">
+          <dt class="text-xs font-medium text-slate-500">Code règle</dt>
+          <dd class="mt-1">
+            <code
+              class="rounded-md border border-purple-100 bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700"
+            >
               {{ a.rule_code }}
             </code>
           </dd>
@@ -84,22 +96,22 @@
       </dl>
 
       <!-- Statut -->
-      <div class="border-t border-slate-100 pt-4">
-        <h3 id="status-label" class="text-xs font-medium uppercase tracking-wide text-slate-500">
+      <div class="border-t border-purple-100 pt-4">
+        <h3 id="status-label" class="text-xs font-semibold uppercase tracking-wide text-purple-700">
           Qualifier l'anomalie
         </h3>
-        <div class="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="status-label">
+        <div class="mt-3 grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="status-label">
           @for (s of statuses; track s) {
             <button
               type="button"
               role="radio"
               [attr.aria-checked]="a.status === s"
               (click)="setStatus(s)"
-              class="rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+              class="rounded-lg border px-3 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
               [class]="
                 a.status === s
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  ? '!border-transparent !bg-gradient-to-r !from-[#7B2CBF] !via-[#D90479] !to-[#F94144] !text-white shadow-sm'
+                  : 'border-purple-100 bg-purple-50/40 text-slate-600 hover:border-purple-300 hover:bg-purple-50'
               "
             >
               {{ s }}
@@ -116,6 +128,7 @@
       severity="secondary"
       variant="outlined"
       size="small"
+      styleClass="!rounded-lg !border-purple-200 !text-purple-700 hover:!bg-purple-50 hover:!border-purple-400"
       (onClick)="close()"
     />
   </ng-template>
