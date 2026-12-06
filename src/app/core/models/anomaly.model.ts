@@ -26,3 +26,26 @@ export interface AnomalyDataset {
   notice: string;
   anomalies: Anomaly[];
 }
+
+export const SEVERITIES: AnomalySeverity[] = ['Critique', 'Élevée', 'Moyenne', 'Faible'];
+export const STATUSES: AnomalyStatus[] = ['Ouverte', 'En cours', 'Résolue'];
+export const CATEGORIES: AnomalyCategory[] = [
+  'TVA',
+  'Référentiel',
+  'Complétude',
+  'Doublon',
+  'Montant',
+  'Devise',
+];
+
+export interface AnomalyFilters {
+  search: string;
+  severity: AnomalySeverity | null;
+  category: AnomalyCategory | null;
+  status: AnomalyStatus | null;
+}
+
+export interface CurrencyAmount {
+  currency: AnomalyCurrency;
+  amount: number;
+}
